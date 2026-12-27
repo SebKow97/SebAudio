@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SebAudio</title>
+<style>
+:root{color-scheme:light dark;--a:#f2b705}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:640px;padding:20px;font:17px/1.45 "Avenir Next",system-ui,sans-serif}
+label{display:block;margin:12px 0 4px}
+input,select{width:100%;font:inherit;padding:10px}
+h2{border-bottom:4px solid var(--a)}
+td{padding:4px 14px 4px 0}
+svg{width:100%;height:auto;fill:none;stroke:currentColor;stroke-width:1}
+#warn{border-left:8px solid var(--a);padding-left:12px}
+</style>
+</head>
+<body>
+<a href="index.html">Wróć do wyboru</a>
+<h1>SebAudio</h1>
+<label>Średnica głośnika<select id="s"><option value="8">8″ (20 cm)</option><option value="10">10″ (25 cm)</option><option value="12" selected>12″ (30 cm)</option><option value="15">15″ (38 cm)</option></select></label>
+<label>Liczba głośników<select id="n"><option>1</option><option selected>2</option></select></label>
+<label>Typ skrzyni<select id="t"><option value="p">Bass-reflex</option><option value="c">Zamknięta</option></select></label>
+<p>Parametry z instrukcji lub strony producenta (można zostawić puste):</p>
+<label>Fs (Hz)<input id="fs" inputmode="decimal"></label>
+<label>Qts<input id="q" inputmode="decimal"></label>
+<label>Vas (litry, jeden głośnik)<input id="v" inputmode="decimal"></label>
+<label>Szerokość zewnętrzna (cm)<input id="w" inputmode="decimal" placeholder="automatycznie"></label>
+<label>Wysokość zewnętrzna (cm)<input id="h" inputmode="decimal" placeholder="automatycznie"></label>
+<label>Grubość płyty (cm)<input id="g" inputmode="decimal" value="1.8"></label>
+<h2>Wynik</h2>
+<div id="out"></div>
+<script>
+const $=i=>document.getElementById(i), num=i=>parseFloat($(i).value.replace(',','.'))||0;
+function calc(){
+ const s=$('s').value, n=+$('n').value, ported=$('t').value==='p';
+ const dia={8:20,10:25,12:30,15:38}[s], disp={8:1,10:2,12:3,15:5}[s];
+ const fs=num('fs'), q=num('q'), v=num('v'), t=num('g')||1.8;
+ let one=(ported?{8:20,10:32,12:45,15:80}:{8:12,10:18,12:28,15:50})[s], fb=35, src='wartości orientacyjne dla tej średnicy';
+ if(q&&v&&!ported&&q<0.65){one=v/((0.707/q)**2-1);src='obliczone z Qts i Vas'}
+ if(q&&v&&fs&&ported&&q>=0.2&&q<=0.55){one=15*v*q**2.87;fb=0.42*fs*q**-0.9;src='przybliżenie z Fs, Qts i Vas'}
+ const net=one*n, D={8:7,10:8,12:10,15:12}[s], np=ported?n:0;
+ const L=ported?23562.5*D*D*np/(fb*fb*net)-0.732*D:0;
+ const gross=net+n*disp+np*Math.PI*(D/2+0.3)**2*Math.max(L,0)/1000;
+ const W=num('w')||(n*(dia+(ported?D:0)+6)+2*t), H=num('h')||(dia+6+2*t);
+ const iw=W-2*t, ih=H-2*t;
+ if(iw<=0||ih<=0){$('out').textContent='Skrzynia jest za mała. Zwiększ wymiary.';return}
+ const id=gross*1000/(iw*ih), Z=id+2*t, f=x=>x.toFixed(1);
+ const warn=[];
+ if(ih<dia||iw<n*dia)warn.push('Głośniki nie zmieszczą się na froncie.');
+ else if(ported&&iw<n*(dia+D))warn.push('Na froncie może zabraknąć miejsca na porty.');
+ if(id<18)warn.push('Skrzynia jest płytka. Sprawdź głębokość głośnika albo zmniejsz szerokość.');
+ if(ported&&L<=0)warn.push('Port wychodzi nierealnie krótki. Sprawdź parametry.');
+ if(ported&&L>id-D)warn.push('Port nie zmieści się prosto. Zwiększ głębokość (zmniejsz szerokość lub wysokość) albo użyj portu kolankowego.');
+ const sc=260/(W+Z*0.5), w=W*sc, h=H*sc, d=Z*sc*0.5;
+ let c='';for(let i=0;i<n;i++)c+=`<circle cx="${w*(i+0.5)/n}" cy="${d+h/2}" r="${Math.min(dia*sc/2,h/2)}"/>`;
+ $('out').innerHTML=`<p><b>Szer. ${f(W)} × wys. ${f(H)} × głęb. ${f(Z)} cm</b><br>Litraż netto: ${f(net)} l (${src}).</p>`+
+ (ported?`<p>Porty: ${np} × średnica ${D} cm, długość ${f(Math.max(L,0))} cm każdy. Strojenie ${f(fb)} Hz.</p>`:'')+
+ `<div id="warn">${warn.map(x=>`<p>${x}</p>`).join('')}</div>
+ <svg viewBox="-2 -2 ${w+d+4} ${h+d+4}"><path d="M0 ${d}h${w}v${h}h${-w}zM0 ${d}l${d} ${-d}h${w}l${-d} ${d}M${w+d} 0v${h}l${-d} ${d}"/>${c}</svg>
+ <h2>Formatki</h2><table><tr><td>Przód i tył</td><td>2 × ${f(W)} × ${f(H)}</td></tr><tr><td>Góra i dół</td><td>2 × ${f(W)} × ${f(id)}</td></tr><tr><td>Boki</td><td>2 × ${f(id)} × ${f(ih)}</td></tr></table>`;
+}
+document.addEventListener('input',calc);calc();
+</script>
+</body>
+</html>
