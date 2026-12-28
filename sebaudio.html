@@ -1,80 +1,115 @@
 <!doctype html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SebAudio</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#14222a">
+<title>SebAudio — konfigurator skrzyń basowych</title>
 <style>
-:root{color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0 auto;max-width:640px;padding:20px 16px 60px;background:#14222a;color:#f3f5f4;font:18px/1.5 "Avenir Next",system-ui,sans-serif}
-a{color:#f2b705}
-h1{font-size:2.6rem;margin:12px 0 0;color:#f2b705}
-h2{margin:32px 0 12px;font-size:1.4rem}
-.card{background:#f3f5f4;color:#17262b;border-radius:14px;padding:6px 16px 18px}
-label{display:block;margin-top:14px;font-weight:600}
-summary{margin-top:18px}
-input,select{display:block;width:100%;margin-top:4px;font:inherit;padding:12px;border:2px solid #17262b;border-radius:8px;background:#fff;color:#17262b}
-#out>p:first-child{background:#f2b705;color:#17262b;border-radius:14px;padding:16px 18px;font-size:1.7rem;line-height:1.7}
-svg{display:block;width:100%;height:auto;margin:20px 0;fill:none;stroke:#f3f5f4;stroke-width:1.5}
-svg path{fill:#b97a45}
-svg circle{fill:#14222a;stroke:#f2b705;stroke-width:3}
-table{width:100%;border-collapse:collapse}
-td{padding:14px 8px;border-bottom:1px solid #46606b}
-td:first-child{font-weight:600}
-#warn p{border:2px solid #ff8a5c;border-radius:10px;padding:12px}
+:root{color-scheme:dark;--bg:#14222a;--panel:#1b303a;--line:#3a525c;--gold:#f2b705;--white:#f3f5f4;--muted:#a9bdc6;--ink:#17262b;--green:#94dfad;--warn:#ffaf7c}*{box-sizing:border-box}body{margin:0 auto;max-width:760px;padding:24px 16px 56px;background:var(--bg);color:var(--white);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Avenir Next",sans-serif}a{color:var(--gold)}h1{font-size:clamp(2rem,7vw,2.7rem);line-height:1.15;margin:15px 0 7px;color:var(--gold);letter-spacing:-.04em}h2{font-size:1.3rem;line-height:1.25;margin:24px 0 12px}h3{font-size:1rem;margin:0 0 11px}p{margin:8px 0 12px}.lead{color:var(--muted);margin:0 0 22px}.card{background:var(--white);color:var(--ink);border-radius:16px;padding:17px;margin-bottom:12px}.card h2{margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.full{grid-column:1/-1}label{display:block;font-weight:650;font-size:.92rem}input,select{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;min-height:45px;padding:10px 11px;border:1px solid #819498;border-radius:8px;background:#fff;color:var(--ink);color-scheme:light}input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid #ba8a00;outline-offset:2px}small,.hint{display:block;font-size:.78rem;color:#52666e;font-weight:400;line-height:1.4;margin-top:5px}.muted{color:var(--muted)}.mode{display:flex;gap:8px;background:#e1e6e5;padding:4px;border-radius:10px;margin-bottom:15px}.mode button{flex:1;background:transparent;color:var(--ink);border:0;border-radius:7px}.mode button[aria-pressed=true]{background:var(--ink);color:#fff}.row-title{display:flex;align-items:center;gap:8px;margin:17px 0 8px;font-size:.92rem;font-weight:650}.sub{display:flex;flex-direction:column;gap:9px}.placement{display:grid;grid-template-columns:25px 1fr 1.25fr;align-items:center;gap:8px;background:#e8edeb;border-radius:9px;padding:7px 9px}.placement span{font-size:.87rem;font-weight:650}.placement select{margin:0;min-height:41px;padding:8px;font-size:16px}.dot{width:24px;height:24px;border:3px solid #b88a00;border-radius:50%;background:#22343c;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700}.dot.port{border:3px solid #218e9d;background:#11252c}.control-title{display:flex;align-items:center;justify-content:space-between;gap:8px}summary{cursor:pointer;font-weight:650;list-style-position:inside;margin-bottom:8px}.advanced{border-top:1px solid #c8d3d4;padding-top:13px;margin-top:16px}.advanced .grid{margin-top:13px}button{font:inherit;font-size:.86rem;font-weight:650;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:38px;background:var(--panel);color:var(--white);touch-action:manipulation}.viewbar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 9px}.viewbar button{flex:1 0 auto;padding:7px 10px}.viewbar button[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}.result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}.stat{background:var(--gold);color:var(--ink);border-radius:12px;padding:12px 9px}.stat span{font-size:.75rem;font-weight:650;display:block}.stat strong{font-size:clamp(1.05rem,5vw,1.65rem);letter-spacing:-.05em;white-space:nowrap;line-height:1.25}.stat strong small{display:inline;color:inherit;font-size:.62em;font-weight:600}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0}.secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.secondary div{background:#15262e;border-radius:9px;padding:10px}.secondary span{display:block;color:var(--muted);font-size:.76rem}.secondary strong{font-size:1.15rem}.preview{padding:10px 10px 12px}canvas{display:block;width:100%;height:auto;aspect-ratio:1.5;background:#10212a;border-radius:10px;touch-action:pan-y}canvas.rotatable{touch-action:none;cursor:grab}canvas.rotatable:active{cursor:grabbing}.legend{display:flex;flex-wrap:wrap;gap:5px 16px;color:var(--muted);font-size:.77rem;align-items:center;margin-top:9px}.legend i{display:inline-block;width:11px;height:11px;border:2px solid var(--gold);border-radius:100%;margin-right:5px}.legend i.port{border-color:#65d5e0}.status{border:1px solid #736143;color:#ffe0a2;background:#342e22;border-radius:10px;padding:11px;font-size:.86rem;margin:10px 0}.status.good{background:#1b3731;color:var(--green);border-color:#436c57}.warn{border-color:#ca9567;color:#ffd2af;background:#342820}.warn ul{padding-left:20px;margin:7px 0}table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:.73rem;color:var(--muted)}td:last-child,th:last-child{text-align:right}tr:last-child td{border-bottom:0}.foot{font-size:.8rem;color:var(--muted);margin-top:18px}.hidden,[hidden]{display:none!important}.nowrap{white-space:nowrap}.info{font-size:.82rem;color:var(--muted);margin:7px 0}.badge{display:inline-block;color:var(--green);font-size:.75rem;font-weight:650}.empty{padding:17px;color:var(--muted);text-align:center}.port-summary{margin:0 0 7px}.port-summary b{color:#7bdfeb}.print{width:100%;margin-top:12px;background:transparent;color:var(--muted)}@media(max-width:370px){.grid{gap:9px}.card{padding:13px}.placement{grid-template-columns:22px 1fr 1.15fr;padding:6px}.placement select{padding:7px 4px}.stat{padding:10px 7px}}@media print{body{color:#111;background:#fff;max-width:none;padding:0}.card,.print,.viewbar,.lead,body>a{display:none!important}.panel{background:#fff;color:#111;break-inside:avoid}.stat{background:#eee}.secondary div{background:#eee;color:#111}.secondary span,.muted,.info,.foot,th,.legend{color:#444}.status{background:#fff!important;color:#111!important}h1{color:#111}canvas{print-color-adjust:exact}}
 </style>
 </head>
 <body>
-<a href="index.html">Wróć do wyboru</a>
-<h1>SebAudio</h1>
-<p>Wybierz trzy rzeczy, a niżej dostaniesz wymiary skrzyni.</p>
-<div class="card">
-<label>Jak duże są głośniki?<select id="s"><option value="8">ok. 20 cm (8″)</option><option value="10">ok. 25 cm (10″)</option><option value="12" selected>ok. 30 cm (12″)</option><option value="15">ok. 38 cm (15″)</option></select></label>
-<label>Ile głośników?<select id="n"><option>1</option><option selected>2</option></select></label>
-<label>Rodzaj skrzyni<select id="t"><option value="c">Zamknięta (prostsza)</option><option value="p">Bass-reflex (z rurami)</option></select></label>
-<details><summary>Ustawienia dla zaawansowanych</summary>
-<label>Głośniki skierowane<select id="pos"><option value="top">do góry</option><option value="front">do przodu</option></select></label>
-<label>Fs (Hz)<input id="fs" inputmode="decimal"></label>
-<label>Qts<input id="q" inputmode="decimal"></label>
-<label>Vas (litry, jeden głośnik)<input id="v" inputmode="decimal"></label>
-<label>Grubość płyty (cm)<input id="g" inputmode="decimal" value="1.8"></label>
-</details>
+<a href="index.html">‹ Wróć do wyboru</a>
+<h1>SebAudio</h1><p class="lead">Dopasuj skrzynię basową do głośników i miejsca w bagażniku.</p>
+<main>
+<section class="card" aria-label="Parametry głośników">
+<h2>Głośniki i skrzynia</h2>
+<div class="mode" role="group" aria-label="Tryb konfiguratora"><button id="basic" aria-pressed="true" type="button">Podstawowy</button><button id="advanced" aria-pressed="false" type="button">Zaawansowany</button></div>
+<div class="grid">
+<label>Średnica głośnika<select id="s"><option value="6.5">16,5 cm (6,5″)</option><option value="8">20 cm (8″)</option><option value="10">25 cm (10″)</option><option value="12" selected>30 cm (12″)</option><option value="15">38 cm (15″)</option><option value="18">46 cm (18″)</option></select></label>
+<label>Liczba głośników<select id="n"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<label>Moc RMS jednego (W)<input id="power" type="number" min="1" max="100000" step="1" placeholder="np. 500" inputmode="decimal"><small>Moc ciągła, nie MAX/PMPO.</small></label>
+<label>Rodzaj skrzyni<select id="t"><option value="auto">Dopasuj automatycznie</option><option value="c" selected>Zamknięta</option><option value="p">Bass-reflex</option></select></label>
 </div>
+<p class="hint" id="typeHelp">Moc RMS nie wyznacza litrażu. Dokładne dopasowanie wymaga danych producenta lub parametrów Thiele'a–Smalla.</p>
+<div id="advancedFields" class="advanced" hidden>
+<h3>Parametry techniczne (jednego głośnika)</h3>
+<div class="grid">
+<label>Fs (Hz)<input id="fs" type="number" min="1" max="200" step="any" placeholder="np. 32"></label><label>Qts<input id="q" type="number" min="0.01" max="2" step="any" placeholder="np. 0,38"></label>
+<label>Vas (l)<input id="v" type="number" min="0.1" max="2000" step="any" placeholder="np. 58"></label><label>Litraż netto z karty (l)<input id="netOverride" type="number" min="1" max="1500" step="any" placeholder="na jeden głośnik"><small>Ma pierwszeństwo przed szacunkiem.</small></label>
+<label>Średnica zewnętrzna (cm)<input id="actualDia" type="number" min="5" max="70" step="any" placeholder="wg kosza"></label><label>Otwór montażowy (cm)<input id="cutDia" type="number" min="4" max="69" step="any" placeholder="wg producenta"></label>
+<label>Głębokość montażowa (cm)<input id="mountDepth" type="number" min="1" max="70" step="any" placeholder="wg głośnika"></label><label>Objętość kosza (l)<input id="disp" type="number" min="0" max="50" step="any" placeholder="wg producenta"></label>
+<label>Grubość płyty (cm)<input id="g" type="number" min="1" max="4" step="0.1" value="1.8"></label><label>Wzmocnienia w środku (l)<input id="brace" type="number" min="0" max="100" step="any" value="0"></label>
+</div><h3 style="margin-top:16px">Maksymalne wymiary w bagażniku (opcjonalnie)</h3><div class="grid"><label>Szer. (cm)<input id="maxW" type="number" min="10" max="300" step="any" placeholder="bez limitu"></label><label>Wys. (cm)<input id="maxH" type="number" min="10" max="300" step="any" placeholder="bez limitu"></label><label>Głęb. (cm)<input id="maxD" type="number" min="10" max="300" step="any" placeholder="bez limitu"></label></div>
+</div></section>
+<section class="card" aria-label="Rozmieszczenie elementów"><h2>Rozmieszczenie</h2>
+<label>Głośniki na której ściance?<select id="allSpeakers"><option value="top" selected>Wszystkie na górze</option><option value="front">Wszystkie z przodu</option><option value="back">Wszystkie z tyłu</option><option value="right">Wszystkie z prawej</option><option value="left">Wszystkie z lewej</option><option value="bottom">Wszystkie od dołu</option><option value="custom">Osobno dla każdego</option></select></label>
+<div class="sub" id="speakerRows" hidden></div>
+<div id="portControls" hidden><div class="row-title">Port bass-reflex</div><div class="grid"><label>Liczba portów<select id="portCount"><option selected>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Średnica wewn. (cm)<input id="portDia" type="number" min="3" max="40" step="any" placeholder="Automatyczna"></label><label class="full" id="tuningLabel">Strojenie Fb (Hz)<input id="tuning" type="number" min="15" max="80" step="any" placeholder="Automatyczne"></label></div>
+<label style="margin-top:12px">Port na której ściance?<select id="allPorts"><option value="front" selected>Wszystkie z przodu</option><option value="top">Wszystkie na górze</option><option value="back">Wszystkie z tyłu</option><option value="right">Wszystkie z prawej</option><option value="left">Wszystkie z lewej</option><option value="bottom">Wszystkie od dołu</option><option value="custom">Osobno dla każdego</option></select></label><div class="sub" id="portRows" hidden></div><p class="hint">Na razie porty okrągłe, proste. Port musi mieć wolną przestrzeń przy obu końcach.</p></div>
+</section>
+<section id="output" aria-label="Projekt skrzyni">
 <h2>Twoja skrzynia</h2>
-<div id="out"></div>
+<div id="dimensions" class="result"></div><div id="metrics" class="secondary"></div><div id="status" class="status" role="status" aria-live="polite"></div>
+<div class="panel preview"><div class="viewbar" id="viewButtons" role="group" aria-label="Widok skrzyni"></div><canvas id="scene" width="900" height="600" role="img" aria-label="Podgląd rozmieszczenia głośników i portów"></canvas><div class="legend"><span><i></i>Głośnik (G)</span><span id="portLegend" hidden><i class="port"></i>Port (P)</span><span id="viewHint">Przeciągnij, aby obrócić skrzynię.</span></div></div>
+<div id="warnings"></div>
+<div class="panel" id="portsPanel" hidden><h3>Port bass-reflex</h3><div id="portsInfo"></div></div>
+<div class="panel" id="cutPanel" hidden><h3>Lista płyt do wycięcia</h3><table><thead><tr><th>Ścianka</th><th>Szt.</th><th>Wymiary (cm)</th></tr></thead><tbody id="plates"></tbody></table><h3 style="margin-top:17px">Położenie otworów</h3><p class="info">Środek otworu liczony od lewego dolnego narożnika wyciętej płyty, patrząc na nią od zewnątrz. W widokach 2D zaznaczono obrys płyty linią przerywaną.</p><table><thead><tr><th>Element / ścianka</th><th>X / Y (cm)</th><th>Ø otworu</th></tr></thead><tbody id="holes"></tbody></table></div>
+<button type="button" class="print" onclick="window.print()">Drukuj / zapisz projekt jako PDF</button>
+<p class="foot">To kalkulator koncepcyjny, nie symulacja akustyczna ani gotowa dokumentacja warsztatowa. Przed cięciem sprawdź kartę producenta, rzeczywiste wymiary koszy, porty, sztywność płyt, uszczelnienie i mocowanie skrzyni w samochodzie.</p>
+</section></main>
 <script>
-const $=i=>document.getElementById(i), num=i=>parseFloat($(i).value.replace(',','.'))||0;
-function calc(){
- const s=$('s').value, n=+$('n').value, ported=$('t').value==='p';
- const dia={8:20,10:25,12:30,15:38}[s], disp={8:1,10:2,12:3,15:5}[s];
- const fs=num('fs'), q=num('q'), v=num('v'), t=num('g')||1.8;
- let one=(ported?{8:20,10:32,12:45,15:80}:{8:12,10:18,12:28,15:50})[s], fb=35, src='wartości orientacyjne dla tej średnicy';
- if(q&&v&&!ported&&q<0.65){one=v/((0.707/q)**2-1);src='obliczone z Qts i Vas'}
- if(q&&v&&fs&&ported&&q>=0.2&&q<=0.55){one=15*v*q**2.87;fb=0.42*fs*q**-0.9;src='przybliżenie z Fs, Qts i Vas'}
- const net=one*n, D={8:7,10:8,12:10,15:12}[s], np=ported?n:0;
- const L=ported?23562.5*D*D*np/(fb*fb*net)-0.732*D:0;
- const gross=net+n*disp+np*Math.PI*(D/2+0.3)**2*Math.max(L,0)/1000;
- const top=$('pos').value==='top', W=n*(dia+6)+2*t, iw=W-2*t;
- let id,ih;
- if(top){id=Math.max(dia+6,ported?L+D:0);ih=gross*1000/(iw*id)}
- else{ih=dia+6;id=gross*1000/(iw*ih)}
- const H=ih+2*t, Z=id+2*t, f=x=>Math.round(x*10)/10;
- const warn=[], deep={8:12,10:14,12:16,15:20}[s];
- if((top?ih:id)<deep)warn.push('Skrzynia może być za płytka dla głośnika. Zmierz go od kołnierza do tyłu magnesu.');
- if(ported&&(L<=0||L>id-D||ih<D+2))warn.push('Rury mogą się nie zmieścić. Wybierz skrzynię zamkniętą.');
- const sc=240/(W+Z*0.5), w=W*sc, hh=H*sc, d=Z*sc*0.5, r=dia*sc/2;
- let c='';
- for(let i=0;i<n;i++){const x=w*(i+0.5)/n;
-  c+=top?`<circle transform="matrix(1 0 .5 -.5 0 ${d})" cx="${x}" cy="${Z*sc/2}" r="${r}"/>`:`<circle cx="${x}" cy="${d+hh/2}" r="${r}"/>`}
- for(let i=0;i<np;i++)c+=`<circle cx="${w*(i+0.5)/np}" cy="${d+hh-D*sc/2-t*sc}" r="${D*sc/2}"/>`;
- $('out').innerHTML=`<p><b>Szerokość ${f(W)} cm<br>Wysokość ${f(H)} cm<br>Głębokość ${f(Z)} cm</b></p>
- <svg viewBox="-2 -2 ${w+d+4} ${hh+d+4}"><path d="M0 ${d}h${w}v${hh}h${-w}zM0 ${d}l${d} ${-d}h${w}l${-d} ${d}M${w+d} 0v${hh}l${-d} ${d}"/>${c}</svg>
- <div id="warn">${warn.map(x=>`<p>${x}</p>`).join('')}</div>
- <h2>Co wyciąć z płyty (cm)</h2><table><tr><td>Góra i dół</td><td>2 szt. ${f(W)} × ${f(Z)}</td></tr><tr><td>Przód i tył</td><td>2 szt. ${f(W)} × ${f(ih)}</td></tr><tr><td>Boki</td><td>2 szt. ${f(id)} × ${f(ih)}</td></tr></table>`+
- (ported?`<p>Rury: ${np} szt., średnica ${D} cm, długość ${f(L)} cm, montowane z przodu.</p>`:'');
+'use strict';
+const $=id=>document.getElementById(id);
+const FACES=['front','back','top','bottom','left','right'];
+const names={front:'Przód',back:'Tył',top:'Góra',bottom:'Dół',left:'Lewy bok',right:'Prawy bok'};
+const faceOptions=()=>FACES.map(f=>`<option value="${f}">${names[f]}</option>`).join('');
+const specs={'6.5':[16.5,8,12,0.6,6,9],8:[20,12,20,1,7,12],10:[25,18,32,2,8,14],12:[30,28,45,3,10,16],15:[38,50,80,5,12,20],18:[46,80,120,7,15,24]};
+// diameter, approximate sealed / reflex liters, driver displacement, port diameter, mounting depth
+const fmt=(x,d=1)=>Number.isFinite(x)?x.toLocaleString('pl-PL',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+const val=id=>{const el=$(id);return el.value.trim()===''?null:Number(el.value)};
+const allowed=(id,lo,hi)=>{let x=val(id);return x!==null&&Number.isFinite(x)&&x>=lo&&x<=hi?x:null};
+let advanced=false,positions=['top','top','top','top'],portPositions=['front','front','front','front'],view='iso',yaw=-0.68,pitch=0.46,project=null;
+function syncPositionRows(kind){const speaker=kind==='speaker', count=Number($(speaker?'n':'portCount').value), arr=speaker?positions:portPositions, all=$(speaker?'allSpeakers':'allPorts'), rows=$(speaker?'speakerRows':'portRows');if(all.value!=='custom')arr.fill(all.value);rows.hidden=all.value!=='custom';if(rows.children.length!==count){rows.innerHTML=Array.from({length:count},(_,i)=>`<label class="placement"><span class="dot ${speaker?'':'port'}">${i+1}</span><span>${speaker?'Głośnik':'Port'} ${i+1}</span><select data-kind="${kind}" data-index="${i}" aria-label="${speaker?'Głośnik':'Port'} ${i+1} — ścianka">${faceOptions()}</select></label>`).join('')};[...rows.querySelectorAll('select')].forEach((el,i)=>el.value=arr[i]);}
+function mode(a){advanced=a;$('basic').setAttribute('aria-pressed',String(!a));$('advanced').setAttribute('aria-pressed',String(a));$('advancedFields').hidden=!a;update()}
+$('basic').onclick=()=>mode(false);$('advanced').onclick=()=>mode(true);
+const getA=(id,lo,hi)=>advanced?allowed(id,lo,hi):null;
+// Face coordinates u (right) and v (up), as viewed from the exterior.
+function plane(face,d){const [w,h,z]=d;switch(face){case'front':return {u:w,v:h,normal:z,xyz:(u,v,k)=>[u,v,k]};case'back':return {u:w,v:h,normal:z,xyz:(u,v,k)=>[w-u,v,z-k]};case'left':return {u:z,v:h,normal:w,xyz:(u,v,k)=>[k,v,z-u]};case'right':return {u:z,v:h,normal:w,xyz:(u,v,k)=>[w-k,v,u]};case'top':return {u:w,v:z,normal:h,xyz:(u,v,k)=>[u,h-k,v]};case'bottom':return {u:w,v:z,normal:h,xyz:(u,v,k)=>[u,k,z-v]};}}
+function fitBounds(face,obj,d,u,v){let p=plane(face,d),r=obj.r,ext=obj.depth;let corners=[];for(let x of [u-r,u+r])for(let y of [v-r,v+r])for(let k of [0,ext])corners.push(p.xyz(x,y,k));return [0,1,2].map(j=>[Math.min(...corners.map(x=>x[j])),Math.max(...corners.map(x=>x[j]))]);}
+function overlaps(a,b){return a.every((r,i)=>Math.min(r[1],b[i][1])-Math.max(r[0],b[i][0])>0.01)}
+function pack(d,objects){const gap=1.2,groups=FACES.map(face=>({face,items:objects.filter(o=>o.face===face).sort((a,b)=>b.r-a.r||b.depth-a.depth)})).filter(g=>g.items.length);let tries=0;
+ function layouts(g){let p=plane(g.face,d),items=g.items;if(items.some(o=>o.depth>p.normal||2*o.r+2*gap>Math.min(p.u,p.v)))return [];if(items.reduce((sum,o)=>sum+Math.PI*(o.r+gap/2)**2,0)>(p.u-gap)*(p.v-gap))return [];
+  const choices=[],seen=new Set();for(let trans of [false,true]){let w=trans?p.v:p.u,h=trans?p.u:p.v;for(let mask=0;mask<(1<<(items.length-1));mask++){let rows=[[]];items.forEach((o,i)=>{if(i&&(mask&(1<<(i-1))))rows.push([]);rows[rows.length-1].push(o)});const sizes=rows.map(row=>({w:row.reduce((a,o)=>a+2*o.r,0)+gap*(row.length-1),h:2*Math.max(...row.map(o=>o.r))}));let rw=Math.max(...sizes.map(s=>s.w)),rh=sizes.reduce((a,s)=>a+s.h,0)+gap*(rows.length-1);if(rw+2*gap>w+.0001||rh+2*gap>h+.0001)continue;
+   for(let ax of [.5,0,1])for(let ay of [.5,0,1]){let py=gap+(h-2*gap-rh)*ay,placed=[];for(let i=0;i<rows.length;i++){let px=gap+(w-2*gap-sizes[i].w)*ax;for(let o of rows[i]){let a=px+o.r,b=py+sizes[i].h/2,u=trans?b:a,v=trans?a:b;placed.push({...o,u,v,bounds:fitBounds(o.face,o,d,u,v)});px+=o.r*2+gap;}py+=sizes[i].h+gap;}let key=placed.map(o=>[Math.round(o.u*10),Math.round(o.v*10)].join(':')).join('|');if(!seen.has(key)){seen.add(key);choices.push({placed,score:Math.abs(ax-.5)+Math.abs(ay-.5)+.1*(rw*rh)/(w*h)});}}
+  }}choices.sort((a,b)=>a.score-b.score);return choices.slice(0,39).map(c=>c.placed);}
+ let options=groups.map(g=>layouts(g));if(options.some(x=>!x.length))return null;options.sort((a,b)=>a.length-b.length);let placed=[];function add(i){if(i===options.length)return true;if(++tries>300)return false;for(let op of options[i]){if(op.some(x=>placed.some(z=>overlaps(x.bounds,z.bounds))))continue;placed.push(...op);if(add(i+1))return true;placed.splice(-op.length);}return false;}return add(0)?placed:null;
 }
-document.addEventListener('input',calc);calc();
-</script>
-</body>
-</html>
+function solve(volume,t,objects,limits){const V=volume*1000,base=Math.cbrt(V);let low=[8,8,8];for(let o of objects){const [a,b,n]={front:[0,1,2],back:[0,1,2],top:[0,2,1],bottom:[0,2,1],left:[2,1,0],right:[2,1,0]}[o.face];low[a]=Math.max(low[a],2*o.r+2.4);low[b]=Math.max(low[b],2*o.r+2.4);low[n]=Math.max(low[n],o.depth)}
+ const cap=limits.map((x,i)=>x?x-2*t:Math.min(210,V/(low[(i+1)%3]*low[(i+2)%3])));if(low.some((x,i)=>x>cap[i]+.001)||low.reduce((a,b)=>a*b)>V*1.004||cap.reduce((a,b)=>a*b)<V*.996)return null;
+ const cand=[];const seen=new Set();function add(d){d=d.map(x=>Math.round(x*10)/10);if(d.some((x,i)=>x<low[i]-.05||x>cap[i]+.0001)||Math.abs(d[0]*d[1]*d[2]/V-1)>.006)return;let key=d.join();if(seen.has(key))return;seen.add(key);let [w,h,z]=d;const shape=(Math.log(w/(base*1.55)))**2+1.4*(Math.log(h/(base*.83)))**2+(Math.log(z/(base*.78)))**2;const maxCost=Math.max(0,w+2*t-115)/40+Math.max(0,h+2*t-65)/30+Math.max(0,z+2*t-70)/30;cand.push({d,score:shape+maxCost});}
+ function ticks(lo,hi,preferred){let s=new Set([lo,hi,Math.max(lo,Math.min(hi,preferred))].map(x=>Math.round(x*10)/10));for(let i=0;i<=22;i++)s.add(Math.round((lo+(hi-lo)*i/22)*10)/10);return [...s].filter(x=>x>=lo-.05&&x<=hi+.05)}
+ for(let missing=0;missing<3;missing++){const a=(missing+1)%3,b=(missing+2)%3;for(let x of ticks(low[a],cap[a],base*[1.55,.83,.78][a]))for(let y of ticks(low[b],cap[b],base*[1.55,.83,.78][b])){let d=[];d[a]=x;d[b]=y;d[missing]=V/(x*y);add(d)}}
+ cand.sort((a,b)=>a.score-b.score);for(let c of cand.slice(0,320)){let placed=pack(c.d,objects);if(placed)return {...c,placed};}return null;
+}
+function configuration(){const s=specs[$('s').value],n=Number($('n').value),q=getA('q',.01,2),vas=getA('v',.1,2000),fs=getA('fs',1,200),override=getA('netOverride',1,1500),power=allowed('power',1,100000);let kind=$('t').value,notes=[];if(kind==='auto')kind=q!==null&&q>=.25&&q<=.45&&vas&&fs?'p':'c';const ported=kind==='p';let one=ported?s[2]:s[1],fb=35,source='Orientacyjna pojemność według średnicy';if(ported&&q>=.2&&q<=.55&&vas&&fs){one=15*vas*q**2.87;fb=.42*fs*q**(-.9);source='Przybliżony model z Fs, Qts i Vas'}else if(!ported&&q>0&&q<.65&&vas){one=vas/((.707/q)**2-1);source='Przybliżony model zamknięty (Qtc ≈ 0,707)'}
+ if(override!==null){one=override;source='Pojemność netto podana przez użytkownika'}else notes.push('Sprawdź pojemność zalecaną przez producenta konkretnego modelu.');if(!Number.isFinite(one)||one<1||one>1500){notes.push('Parametry dają nietypowy litraż. Wpisz pojemność netto zalecaną przez producenta.');one=ported?s[2]:s[1];source='Orientacyjna pojemność według średnicy'}
+ const t=getA('g',1,4)??1.8,diam=getA('actualDia',5,70)??s[0],cut=getA('cutDia',4,69),mnt=getA('mountDepth',1,70)??s[5],disp=getA('disp',0,50)??s[3],brace=getA('brace',0,100)??0,net=one*n,np=ported?Number($('portCount').value):0;
+ if(cut!==null&&cut>=diam)notes.push('Otwór montażowy musi być mniejszy od zewnętrznej średnicy kosza.');
+ if(!advanced||getA('mountDepth',1,70)===null||getA('actualDia',5,70)===null||getA('disp',0,50)===null)notes.push('Średnica kosza, głębokość i objętość głośników są częściowo szacowane.');
+ if(ported){fb=allowed('tuning',15,80)??fb;if(fb<15||fb>80){notes.push('Strojenie z modelu jest nietypowe. Ustaw Fb według producenta.');fb=35;}}
+ const D=ported?(allowed('portDia',3,40)??Math.max(3,Math.round(s[4]*Math.sqrt(n/np)*10)/10)):0,L=ported?23562.5*D*D*np/(fb*fb*net)-.732*D:0,insideL=ported?Math.max(0,L-t):0,wall=.3,portVolume=ported?np*Math.PI*(D/2+wall)**2*insideL/1000:0,gross=net+n*disp+brace+portVolume;
+ let error='';if(ported&&L<=t+.5)error='Obliczony port jest za krótki. Zmień jego średnicę, strojenie lub litraż.';if(cut!==null&&cut>=diam)error='Popraw średnicę otworu montażowego.';
+ let objects=Array.from({length:n},(_,i)=>({id:'G'+(i+1),face:positions[i],r:diam/2,depth:mnt+2,kind:'speaker',cut}));if(ported)objects.push(...Array.from({length:np},(_,i)=>({id:'P'+(i+1),face:portPositions[i],r:D/2+wall,depth:insideL+D,kind:'port',cut:D+2*wall})));
+ if(ported){notes.push('Długość portu to przybliżenie dla prostej rury; sprawdź przepływ powietrza, zakończenia i strojenie w praktyce.');if(power)notes.push('Moc RMS jest informacyjna. Bez Sd i Xmax nie da się wiarygodnie ocenić prędkości powietrza ani wybrać optymalnej średnicy portu.');}
+ let limits=['maxW','maxH','maxD'].map(id=>getA(id,10,300));if(advanced){for(const id of ['fs','q','v','netOverride','actualDia','cutDia','mountDepth','disp','g','brace','maxW','maxH','maxD'])if($(id).value!==''&&!$(id).validity.valid){error='Sprawdź wartości w ustawieniach zaawansowanych.';break;}}
+ for(const id of ['power',...(ported?['portDia','tuning']:[])])if($(id).value!==''&&!$(id).validity.valid)error='Sprawdź dopuszczalne wartości parametrów.';
+ return {n,ported,t,diam,cut,mnt,disp,brace,net,one,fb,D,L,gross,portVolume,np,source,notes,objects,limits,power,error};}
+function update(){syncPositionRows('speaker');syncPositionRows('port');const c=configuration();$('portControls').hidden=!c.ported;$('portLegend').hidden=!c.ported;if($('t').value==='auto')$('typeHelp').textContent='Automatyczny wybór: '+(c.ported?'bass-reflex':'zamknięta')+' (orientacyjnie; sprawdź zalecenia producenta).';else $('typeHelp').textContent='Moc RMS nie wyznacza litrażu. Dokładne dopasowanie wymaga danych producenta lub parametrów Thiele’a–Smalla.';
+ let sol=c.error?null:solve(c.gross,c.t,c.objects,c.limits);project=sol?{...c,...sol,outer:sol.d.map(x=>x+2*c.t)}:{...c,d:null,outer:null,placed:[]};renderResult();draw();}
+function renderResult(){const p=project,fit=!!p.d,actual=fit?p.d.reduce((a,b)=>a*b)/1000:null;const dim=(label,i)=>`<div class="stat"><span>${label}</span><strong>${fit?fmt(p.outer[i])+' <small>cm</small>':'—'}</strong></div>`;$('dimensions').innerHTML=dim('Szerokość',0)+dim('Wysokość',1)+dim('Głębokość',2);
+ const met=(label,value)=>`<div><span>${label}</span><strong>${value}</strong></div>`;$('metrics').innerHTML=met('Objętość netto (docelowa)',fmt(p.net)+' l')+met('Brutto wewnętrzna',fmt(actual??p.gross)+' l')+met('Łączna moc RMS',p.power?fmt(p.power*p.n,0)+' W':'—')+met('Konstrukcja',p.ported?'Bass-reflex':'Zamknięta');
+ $('status').className='status '+(fit?'good':'warn');$('status').textContent=fit?p.source+' • Rozmieszczenie mieści się w modelu.':p.error||'Nie znaleziono układu przy docelowym litrażu i zadanym rozmieszczeniu. Zmień ścianki, wymiary bagażnika lub konstrukcję portu. Nie przedstawiamy niezweryfikowanej listy cięć.';
+ let notes=[...p.notes];if(fit)notes.push('Model sprawdza miejsce na kosze i proste porty z przybliżonym zapasem; nie sprawdza śrub, wzmocnień ani rzeczywistego kształtu magnesu.');if(p.objects.some(x=>x.face==='bottom'))notes.push('Elementy od dołu wymagają odpowiedniego prześwitu i nóżek; sprawdź odstęp od podłogi bagażnika.');if(p.ported)notes.push('Zachowaj wolną przestrzeń przy wylocie portu; nawet właściwy port może zostać przydławiony przez ścianę bagażnika.');$('warnings').innerHTML=notes.length?`<div class="status warn"><strong>Przed wykonaniem</strong><ul>${notes.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';
+ $('portsPanel').hidden=!p.ported;$('portsInfo').innerHTML=p.ported?`<p class="port-summary"><b>${p.np} × Ø ${fmt(p.D)} cm</b> (średnica wewnętrzna)</p><div class="secondary">${met('Długość całkowita rury',p.L>p.t?fmt(p.L)+' cm':'—')}${met('Strojenie',fmt(p.fb)+' Hz')}${met('Zajęta objętość',fmt(p.portVolume)+' l')}${met('Grubość ścianki rury','0,3 cm (założenie)')}</div><p class="info">${p.objects.filter(x=>x.kind==='port').map(x=>x.id+': '+names[x.face]).join(' · ')}</p>`:'';
+ $('cutPanel').hidden=!fit;if(fit){const [w,h,d]=p.outer,[iw,ih,id]=p.d,t=p.t;const row=(a,b,c,x)=>`<tr><td>${a}</td><td>${b}</td><td>${fmt(c)} × ${fmt(x)}</td></tr>`;$('plates').innerHTML=row('Góra / dół',2,w,d)+row('Przód / tył',2,w,ih)+row('Boki',2,id,ih);$('holes').innerHTML=[...p.placed].sort((a,b)=>a.id.localeCompare(b.id)).map(o=>`<tr><td>${o.id} · ${names[o.face]}</td><td>${fmt(o.u+(['front','back','top','bottom'].includes(o.face)?t:0))} / ${fmt(o.v+(['top','bottom'].includes(o.face)?t:0))}</td><td>${o.cut!==null?fmt(o.cut)+' cm':'wg kosza'}</td></tr>`).join('');}
+}
+// Canvas orthographic model. Coordinates use the same physical face orientation as the hole table.
+const canvas=$('scene'),ctx=canvas.getContext('2d');const faceColors={front:'#b47640',back:'#986031',top:'#dca768',bottom:'#91603c',left:'#a86d3e',right:'#a06a3f'};
+function draw(){const W=canvas.width,H=canvas.height;ctx.clearRect(0,0,W,H);ctx.fillStyle='#10212a';ctx.fillRect(0,0,W,H);if(!project?.d){ctx.fillStyle='#a9bdc6';ctx.font='24px system-ui';ctx.textAlign='center';ctx.fillText('Brak pasującego projektu',W/2,H/2-8);ctx.font='17px system-ui';ctx.fillText('Zmień parametry lub rozmieszczenie',W/2,H/2+24);return}const p=project,dim=p.outer,t=p.t;
+ function path(points){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()}
+ function holes(face,proj,overview){let f=plane(face,dim);for(let o of p.placed.filter(x=>x.face===face)){const u=o.u+t,v=o.v+t;function ring(radius,color,stroke,width){const pts=Array.from({length:64},(_,i)=>{let a=i*2*Math.PI/64;return proj(u+radius*Math.cos(a),v+radius*Math.sin(a))});path(pts);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()};const isPort=o.kind==='port';ring(o.r,isPort?'#0c1820':'#18232b',isPort?'#7bdfeb':'#f2b705',3);if(isPort)ring(Math.max(o.r-.3,.5),'#080f14','#457984',1.2);else{ring(o.r*.78,'#293b45','#101c22',2);ring(o.r*.49,'#1b2b35','#0d1720',2)}const [x,y]=proj(u,v);ctx.fillStyle='#f3f5f4';ctx.font=`700 ${overview?18:22}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.id,x,y);}}
+ if(view!=='iso'){let f=plane(view,dim),scale=Math.min((W-140)/f.u,(H-140)/f.v),ox=(W-f.u*scale)/2,oy=(H-f.v*scale)/2;let proj=(u,v)=>[ox+u*scale,oy+(f.v-v)*scale];ctx.fillStyle=faceColors[view];ctx.fillRect(ox,oy,f.u*scale,f.v*scale);ctx.strokeStyle='#efd2ab';ctx.lineWidth=2;ctx.strokeRect(ox,oy,f.u*scale,f.v*scale);let insetX=['left','right'].includes(view)?t:0,insetY=['top','bottom'].includes(view)?0:t;ctx.save();ctx.setLineDash([6,5]);ctx.strokeStyle='#49341f';ctx.lineWidth=2;ctx.strokeRect(ox+insetX*scale,oy+insetY*scale,(f.u-2*insetX)*scale,(f.v-2*insetY)*scale);ctx.restore();holes(view,proj,false);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#e7eef0';ctx.font='22px system-ui';ctx.fillText(`${names[view]} · ${fmt(f.u)} × ${fmt(f.v)} cm`,W/2,32);ctx.font='16px system-ui';ctx.textAlign='left';ctx.fillText('X →',ox+insetX*scale,oy+f.v*scale+25);ctx.fillText('Y ↑',ox+insetX*scale,oy+f.v*scale+45);return}
+ const center=dim.map(x=>x/2),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);function transform(a){let [x,y,z]=a.map((v,i)=>v-center[i]);let X=x*cy+z*sy,Z=-x*sy+z*cy;return [X,y*cp+Z*sp,Z*cp-y*sp]};const corners=[];for(let x of [0,dim[0]])for(let y of [0,dim[1]])for(let z of [0,dim[2]])corners.push(transform([x,y,z]));const range=i=>Math.max(...corners.map(x=>x[i]))-Math.min(...corners.map(x=>x[i]));const sc=Math.min((W-90)/range(0),(H-96)/range(1));function project3(a){const b=transform(a);return [W/2+b[0]*sc,H/2-b[1]*sc]};const definitions=FACES.map(face=>{let f=plane(face,dim);let mid=transform(f.xyz(f.u/2,f.v/2,0));let inward=transform(f.xyz(f.u/2,f.v/2,1));return {face,f,visible:inward[2]>mid[2]+.00001,z:mid[2]}}).filter(x=>x.visible).sort((a,b)=>b.z-a.z);for(let {face,f} of definitions){const proj=(u,v)=>project3(f.xyz(u,v,0));const pts=[proj(0,0),proj(f.u,0),proj(f.u,f.v),proj(0,f.v)];path(pts);ctx.fillStyle=faceColors[face];ctx.fill();ctx.strokeStyle='#e4c09c';ctx.lineWidth=2.5;ctx.stroke();holes(face,proj,true);let [x,y]=proj(f.u/2,f.v- Math.min(1.3,f.v*.08));ctx.textAlign='center';ctx.font='600 15px system-ui';ctx.textBaseline='middle';ctx.fillStyle='#f5e1cc';ctx.fillText(names[face],x,y);}}
+const viewList=[['iso','3D'],...FACES.map(f=>[f,names[f]])];$('viewButtons').innerHTML=viewList.map(([k,n])=>`<button type="button" data-view="${k}" aria-pressed="${k==='iso'}">${n}</button>`).join('');function setView(v){view=v;document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.view===view)));canvas.classList.toggle('rotatable',v==='iso');$('viewHint').textContent=v==='iso'?'Przeciągnij, aby obrócić skrzynię.':'Widok od zewnątrz danej ścianki.';draw()};$('viewButtons').addEventListener('click',e=>{if(e.target.dataset.view)setView(e.target.dataset.view)});let drag=null;canvas.classList.add('rotatable');canvas.addEventListener('pointerdown',e=>{if(view!=='iso')return;drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.012;pitch=Math.max(-1.48,Math.min(1.48,pitch+(e.clientY-drag[1])*.012));drag=[e.clientX,e.clientY];draw()});for(let type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,()=>drag=null);
+let changeTimer;document.addEventListener('input',e=>{const el=e.target;if(el.dataset.kind){let arr=el.dataset.kind==='speaker'?positions:portPositions;arr[Number(el.dataset.index)]=el.value;}clearTimeout(changeTimer);if(el.tagName==='SELECT')update();else if(el.tagName==='INPUT')changeTimer=setTimeout(update,230)});update();
+</script></body></html>
