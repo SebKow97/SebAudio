@@ -5,22 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SebAudio</title>
 <style>
-:root{color-scheme:light dark;--a:#f2b705}
+:root{color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0 auto;max-width:640px;padding:20px;font:17px/1.45 "Avenir Next",system-ui,sans-serif}
-summary{margin-top:16px}
-label{display:block;margin:12px 0 4px}
-input,select{width:100%;font:inherit;padding:10px}
-h2{border-bottom:4px solid var(--a)}
-td{padding:4px 14px 4px 0}
-svg{width:100%;height:auto;fill:none;stroke:currentColor;stroke-width:1}
-#warn{border-left:8px solid var(--a);padding-left:12px}
+body{margin:0 auto;max-width:640px;padding:20px 16px 60px;background:#14222a;color:#f3f5f4;font:18px/1.5 "Avenir Next",system-ui,sans-serif}
+a{color:#f2b705}
+h1{font-size:2.6rem;margin:12px 0 0;color:#f2b705}
+h2{margin:32px 0 12px;font-size:1.4rem}
+.card{background:#f3f5f4;color:#17262b;border-radius:14px;padding:6px 16px 18px}
+label{display:block;margin-top:14px;font-weight:600}
+summary{margin-top:18px}
+input,select{display:block;width:100%;margin-top:4px;font:inherit;padding:12px;border:2px solid #17262b;border-radius:8px;background:#fff;color:#17262b}
+#out>p:first-child{background:#f2b705;color:#17262b;border-radius:14px;padding:16px 18px;font-size:1.7rem;line-height:1.7}
+svg{display:block;width:100%;height:auto;margin:20px 0;fill:none;stroke:#f3f5f4;stroke-width:1.5}
+svg path{fill:#b97a45}
+svg circle{fill:#14222a;stroke:#f2b705;stroke-width:3}
+table{width:100%;border-collapse:collapse}
+td{padding:14px 8px;border-bottom:1px solid #46606b}
+td:first-child{font-weight:600}
+#warn p{border:2px solid #ff8a5c;border-radius:10px;padding:12px}
 </style>
 </head>
 <body>
 <a href="index.html">Wróć do wyboru</a>
 <h1>SebAudio</h1>
 <p>Wybierz trzy rzeczy, a niżej dostaniesz wymiary skrzyni.</p>
+<div class="card">
 <label>Jak duże są głośniki?<select id="s"><option value="8">ok. 20 cm (8″)</option><option value="10">ok. 25 cm (10″)</option><option value="12" selected>ok. 30 cm (12″)</option><option value="15">ok. 38 cm (15″)</option></select></label>
 <label>Ile głośników?<select id="n"><option>1</option><option selected>2</option></select></label>
 <label>Rodzaj skrzyni<select id="t"><option value="c">Zamknięta (prostsza)</option><option value="p">Bass-reflex (z rurami)</option></select></label>
@@ -31,6 +40,7 @@ svg{width:100%;height:auto;fill:none;stroke:currentColor;stroke-width:1}
 <label>Vas (litry, jeden głośnik)<input id="v" inputmode="decimal"></label>
 <label>Grubość płyty (cm)<input id="g" inputmode="decimal" value="1.8"></label>
 </details>
+</div>
 <h2>Twoja skrzynia</h2>
 <div id="out"></div>
 <script>
